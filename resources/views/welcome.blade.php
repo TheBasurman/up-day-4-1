@@ -22,7 +22,6 @@
                 <a class="nav-link" href="{{ route('login') }}">Войти</a>
                 <a class="btn btn-primary btn-sm" href="{{ route('register') }}">Регистрация</a>
             @endauth
-            <a class="admin-link" href="{{ route('admin.login') }}">Администратор</a>
         </div>
     </nav>
 </header>
@@ -31,12 +30,11 @@
     <section class="hero">
         <div class="container hero-grid">
             <div>
-                <span class="eyebrow">Образование для каждого</span>
-                <h1>Развивайте навыки.<br><span>Меняйте профессию.</span></h1>
-                <p>Онлайн-курсы повышения квалификации и профессиональной переподготовки с удобным графиком обучения.</p>
+                <span class="eyebrow">Дистанционные курсы</span>
+                <h1>Учусь.РФ</h1>
+                <p>Онлайн-курсы повышения квалификации и переподготовки.</p>
                 <a href="{{ route('application.create') }}" class="btn btn-primary btn-lg">Подать заявку</a>
             </div>
-            <div class="hero-art"><img src="/Прил_В5_КОД 09.02.07-3-2026-М1/assets/hero.png" alt="Онлайн обучение"></div>
         </div>
     </section>
 

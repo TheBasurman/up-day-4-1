@@ -17,4 +17,20 @@ class ExampleTest extends TestCase
 
         $response->assertStatus(200);
     }
+
+    public function test_unified_login_redirects_admin_to_panel(): void
+    {
+        $response = $this->post('/auth', [
+            'login' => 'Admin26',
+            'password' => 'Demo20',
+        ]);
+
+        $response->assertRedirect('/admin/panel');
+        $this->assertTrue(session('is_admin'));
+    }
+
+    public function test_admin_route_redirects_to_unified_login(): void
+    {
+        $this->get('/admin')->assertRedirect('/auth');
+    }
 }

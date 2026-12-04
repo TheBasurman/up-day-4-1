@@ -1,6 +1,6 @@
 <section class="form-card">
-    <span class="eyebrow">Добро пожаловать</span>
-    <h1>Вход в личный кабинет</h1>
+    <span class="eyebrow">Авторизация</span>
+    <h1>Вход</h1>
     @if($errors->any())
         <div class="alert alert-danger">@foreach($errors->all() as $error)<div>{{ $error }}</div>@endforeach</div>
     @endif

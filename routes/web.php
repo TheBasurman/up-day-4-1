@@ -21,8 +21,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/review', [PortalController::class, 'storeReview'])->name('review.store');
 });
 
-Route::get('/admin', [PortalController::class, 'showAdminLogin'])->name('admin.login');
-Route::post('/admin', [PortalController::class, 'adminLogin']);
+Route::get('/admin', fn () => redirect()->route('login'))->name('admin.login');
+Route::post('/admin', [PortalController::class, 'login']);
 Route::post('/admin/logout', [PortalController::class, 'adminLogout'])->name('admin.logout');
 Route::middleware('admin')->group(function () {
     Route::get('/admin/panel', [PortalController::class, 'adminPanel'])->name('admin.panel');

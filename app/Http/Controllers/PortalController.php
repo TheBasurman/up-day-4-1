@@ -62,6 +62,12 @@ class PortalController extends Controller
             'password' => ['required', 'string'],
         ]);
 
+        if ($credentials['login'] === 'Admin26' && $credentials['password'] === 'Demo20') {
+            $request->session()->put('is_admin', true);
+            $request->session()->regenerate();
+            return redirect()->route('admin.panel');
+        }
+
         if (Auth::attempt(['login' => $credentials['login'], 'password' => $credentials['password']], $request->boolean('remember'))) {
             $request->session()->regenerate();
             return redirect()->route('account');
@@ -73,6 +79,7 @@ class PortalController extends Controller
     public function logout(Request $request): RedirectResponse
     {
         Auth::logout();
+        $request->session()->forget('is_admin');
         $request->session()->invalidate();
         $request->session()->regenerateToken();
         return redirect('/');
@@ -138,31 +145,10 @@ class PortalController extends Controller
         return back()->with('success', 'Спасибо за отзыв!');
     }
 
-    public function showAdminLogin(): View
-    {
-        return view('admin-login');
-    }
-
-    public function adminLogin(Request $request): RedirectResponse
-    {
-        $request->validate([
-            'login' => ['required'],
-            'password' => ['required'],
-        ]);
-
-        if ($request->login === 'Admin26' && $request->password === 'Demo20') {
-            $request->session()->put('is_admin', true);
-            $request->session()->regenerate();
-            return redirect()->route('admin.panel');
-        }
-
-        return back()->withErrors(['login' => 'Неверный логин или пароль администратора.'])->withInput();
-    }
-
     public function adminLogout(Request $request): RedirectResponse
     {
         $request->session()->forget('is_admin');
-        return redirect()->route('admin.login');
+        return redirect()->route('login');
     }
 
     public function adminPanel(): View
