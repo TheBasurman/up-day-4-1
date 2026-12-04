@@ -35,6 +35,9 @@
                 <p>Онлайн-курсы повышения квалификации и переподготовки.</p>
                 <a href="{{ route('application.create') }}" class="btn btn-primary btn-lg">Подать заявку</a>
             </div>
+            <div class="hero-art">
+                <img src="/Прил_В5_КОД 09.02.07-3-2026-М1/assets/hero.png" alt="Онлайн-курсы Учусь.РФ">
+            </div>
         </div>
     </section>
 
