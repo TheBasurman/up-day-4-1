@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560">
+  <rect width="1000" height="560" fill="#f5f8fd"/>
+  <text x="500" y="42" text-anchor="middle" font-family="Arial" font-size="24" font-weight="700" fill="#17233c">ER-диаграмма информационной системы «Учусь.РФ»</text>
+  <g font-family="Arial" fill="#17233c">
+    <rect x="50" y="100" width="250" height="250" rx="12" fill="#fff" stroke="#2563eb" stroke-width="2"/>
+    <text x="175" y="130" text-anchor="middle" font-size="18" font-weight="700">users</text>
+    <text x="70" y="165" font-size="15"><tspan font-weight="700">PK</tspan> id</text><text x="70" y="195" font-size="15">login</text><text x="70" y="225" font-size="15">password</text><text x="70" y="255" font-size="15">full_name</text><text x="70" y="285" font-size="15">phone</text><text x="70" y="315" font-size="15">email</text>
+    <rect x="375" y="100" width="250" height="250" rx="12" fill="#fff" stroke="#2563eb" stroke-width="2"/>
+    <text x="500" y="130" text-anchor="middle" font-size="18" font-weight="700">applications</text>
+    <text x="395" y="165" font-size="15"><tspan font-weight="700">PK</tspan> id</text><text x="395" y="195" font-size="15"><tspan font-weight="700">FK</tspan> user_id</text><text x="395" y="225" font-size="15"><tspan font-weight="700">FK</tspan> course_id</text><text x="395" y="255" font-size="15">start_date</text><text x="395" y="285" font-size="15">payment_method</text><text x="395" y="315" font-size="15">status</text>
+    <rect x="700" y="100" width="250" height="220" rx="12" fill="#fff" stroke="#2563eb" stroke-width="2"/>
+    <text x="825" y="130" text-anchor="middle" font-size="18" font-weight="700">courses</text>
+    <text x="720" y="165" font-size="15"><tspan font-weight="700">PK</tspan> id</text><text x="720" y="195" font-size="15">title</text><text x="720" y="225" font-size="15">description</text><text x="720" y="255" font-size="15">duration</text>
+    <rect x="375" y="390" width="250" height="130" rx="12" fill="#fff" stroke="#2563eb" stroke-width="2"/>
+    <text x="500" y="420" text-anchor="middle" font-size="18" font-weight="700">reviews</text>
+    <text x="395" y="450" font-size="15"><tspan font-weight="700">PK</tspan> id; <tspan font-weight="700">FK</tspan> user_id</text><text x="395" y="478" font-size="15"><tspan font-weight="700">FK</tspan> course_id; text; rating</text>
+  </g>
+  <g stroke="#64748b" stroke-width="2" fill="none"><path d="M300 225H375"/><path d="M625 225H700"/><path d="M500 350V390"/><path d="M175 350V455H375"/></g>
+  <g font-family="Arial" font-size="14" fill="#64748b"><text x="325" y="215">1:N</text><text x="660" y="215">1:N</text><text x="510" y="375">1:N</text></g>
+</svg>
